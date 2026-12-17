@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+interface Props { heading?: string; text?: string; id?: string }
+const {
+  heading = 'Book a free site survey',
+  text = "Call or email with your school's name and postcode and what you'd like covered. We'll arrange a visit to measure up and talk it through.",
+  id = 'survey',
+} = Astro.props;
+---
+<section class="section" id={id} data-track="contact-block">
+  <div class="wrap contact">
+    <div>
+      <h2>{heading}</h2>
+      <p class="muted" style="max-width:32em">{text}</p>
+    </div>
+    <div class="contact-cards">
+      <a class="contact-card call" href={site.phoneHref}>
+        <span>Call free</span>
+        <span class="big">{site.phone}</span>
+        <span class="sub">{site.hours}</span>
+      </a>
+      <a class="contact-card mail" href={`mailto:${site.email}?subject=School%20canopy%20enquiry`}>
+        <span>Email</span>
+        <span class="addr">{site.email}</span>
+        <span class="sub">Photos of the area help us quote faster</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+---
+<Base
+  title="About SBI: School Canopy Installers Since 1998"
+  description="SBI Ltd (Sun Blinds Installations) is a Kent-based company installing canopies, awnings and verandas since 1998, including school canopies across London and the Home Counties."
+  crumbs={[{ name: 'About', href: '/about/' }]}
+>
+  <PageHero title="About SBI" lead={`${site.companyLong} has designed, supplied and installed canopies, awnings and outdoor living products since ${site.founded}.`} />
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Who we are</h2>
+      <p>SBI is a well-established Kent-based company. We survey, supply and install canopies, verandas, awnings and shading for homes, businesses and schools, with our own installation teams. This site is SBI's dedicated site for schools.</p>
+      <h2>Our school work</h2>
+      <p>We've installed {projects.length} canopy, walkway and awning projects at primary schools, nurseries and academies in London, Croydon, Sutton and Kent, from small nursery canopies to schemes over 30 metres long. You can see each one, with photos and its specification, in our <a href="/case-studies/">school projects</a>.</p>
+      <h2>Brands we install</h2>
+      <p>Alongside our own Simplicity aluminium and polycarbonate canopies, we install awnings from leading European makers including weinor and markilux, and Harol sun protection.</p>
+      <h2>Company details</h2>
+      <ul>
+        <li>{site.company}, registered in England and Wales, company number {site.companyNumber}</li>
+        <li>Phone: <a href={site.phoneHref}>{site.phone}</a> (freephone, {site.hours.toLowerCase()})</li>
+        <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>Main website: <a href={site.mainSite}>sbiproducts.co.uk</a></li>
+      </ul>
+      <p>Customers give SBI {site.reviewCount} Google reviews. <a href="/reviews/">Read what they say</a>.</p>
+    </div>
+  </section>
+  <ContactBlock />
+</Base>

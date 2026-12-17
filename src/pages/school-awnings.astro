@@ -1,0 +1,38 @@
+---
+import UsePage from '../components/UsePage.astro';
+import { byUse } from '../data/projects';
+import { photo } from '../lib/photos';
+const faqs = [
+  { q: 'What is the difference between a canopy and an awning?', a: 'A canopy has a fixed polycarbonate roof and gives cover all year. An awning has a fabric cover that rolls out for shade and rolls away when not needed. Awnings are mainly for sun; canopies handle sun and rain.' },
+  { q: 'Can school awnings be left out in the wind?', a: 'They should be closed in strong wind. Electric awnings can have a wind sensor that closes them automatically, as on the awnings we fitted at Dalmain and St Alfege with St Peter\u2019s primary schools.' },
+  { q: 'Do awnings help with hot classrooms?', a: 'Yes. Shading the window from outside stops much of the sun\u2019s heat before it reaches the glass, which is more effective than blinds inside. Dutch canopies and awnings over windows also cut glare on screens and whiteboards.' },
+  { q: 'Can we choose the fabric colour?', a: 'Yes. Awning fabrics come in a wide range of plain colours and stripes. Schools often pick bright colours that match their uniform or branding.' },
+];
+---
+<UsePage
+  title="School awnings and window shading"
+  metaTitle="School Awnings & Classroom Window Shading | SBI"
+  description="Retractable awnings and Dutch canopies for schools and nurseries: shade for play areas, seating and hot classrooms. weinor and markilux awnings installed by SBI."
+  path="/school-awnings/"
+  crumb="School awnings"
+  lead="Retractable shade for play areas, outdoor seating and hot classroom windows, from cassette awnings to Dutch canopies."
+  hero={photo('markilux-school-awning-forest-hill-london-dalmain-primary-school-1.webp')}
+  projects={byUse('awning')}
+  projectsHeading="School awnings we've installed"
+  faqs={faqs}
+  specs={false}
+>
+  <h2>Shade where and when you need it</h2>
+  <p>An awning rolls out to give shade on sunny days and folds away when it's not needed. That makes it a good fit where you want summer shade but don't want a permanent roof, such as along the front of classrooms or over a seating area.</p>
+
+  <h2>Types of school awning</h2>
+  <ul>
+    <li><strong>Cassette awnings.</strong> When closed, the fabric and arms retract into a closed case, protected from weather and dirt. We've fitted weinor cassette awnings up to 8.64m wide at London primary schools.</li>
+    <li><strong>Semi-cassette awnings</strong>, such as the markilux 1600. Dalmain Primary School in Forest Hill has five, each 6.5m wide, in different bright colours.</li>
+    <li><strong>Dutch canopies</strong>: smaller, curved window awnings that open and close by cord. They shade individual classroom windows, cut glare and help keep rooms cooler, as at Rachel McMillan Nursery School in Deptford.</li>
+  </ul>
+
+  <h2>Electric control and wind safety</h2>
+  <p>Larger awnings can be motorised, with wall switches and remote controls, so staff can open and close them in seconds. A wind sensor closes the awning automatically if the wind picks up, which protects it when no one is watching.</p>
+  <p>Need all-weather cover rather than shade? See <a href="/playground-canopies/">playground canopies</a> and <a href="/covered-walkways/">covered walkways</a>.</p>
+</UsePage>

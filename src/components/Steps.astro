@@ -1,0 +1,20 @@
+---
+const steps = [
+  { n: '1', title: 'Free site survey', line: 'We visit, measure and talk through how the space is used, ideally with your site manager.' },
+  { n: '2', title: 'Design and quote', line: 'You get a drawing and a fixed written quote, ready for governors or a funding bid.' },
+  { n: '3', title: 'Holiday install', line: 'We book the fit for a school holiday or weekend where possible, to keep disruption down.' },
+  { n: '4', title: 'Aftercare', line: 'The team that fitted your canopy is there for guarantee questions, servicing and repairs.' },
+];
+interface Props { heading?: string }
+const { heading = 'From survey to summer install' } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li><span class="n" aria-hidden="true">{s.n}</span><h3>{s.title}</h3><p>{s.line}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+// Cloudflare Workers static assets. Nothing here is deployed until Leo connects
+// the repo in his own Cloudflare account.
+{
+  "name": "sbi-school-canopy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  }
+}

@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, areaInfo, type Project } from '../../data/projects';
+import { photosFor } from '../../lib/photos';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const photos = photosFor(p.photoPrefix);
+const [hero, ...rest] = photos;
+const area = areaInfo[p.area];
+const related = projects.filter((x) => x.slug !== p.slug && (x.area === p.area || x.uses[0] === p.uses[0])).slice(0, 3);
+const useLinks: Record<string, [string, string]> = {
+  playground: ['/playground-canopies/', 'playground canopies'],
+  walkway: ['/covered-walkways/', 'covered walkways'],
+  classroom: ['/outdoor-classroom-canopies/', 'outdoor classroom canopies'],
+  dining: ['/dining-canopies/', 'dining canopies'],
+  awning: ['/school-awnings/', 'school awnings'],
+};
+const path = `/case-studies/${p.slug}/`;
+const kind = p.uses.includes('awning') ? (p.product.includes('Dutch') ? 'Dutch canopies' : 'awning') : 'canopy';
+const metaTitle = [`${p.school}, ${p.town}: school ${kind} | SBI`, `${p.school}, ${p.town} | SBI`, `${p.school} | SBI`].find((t) => t.length <= 62) ?? `${p.school} | SBI`;
+const longDesc = `${p.summary} A school ${kind} by SBI in ${p.town}.`;
+const metaDesc = longDesc.length <= 160 ? longDesc : p.summary;
+---
+<Base
+  title={metaTitle}
+  description={metaDesc}
+  crumbs={[{ name: 'School projects', href: '/case-studies/' }, { name: p.school, href: path }]}
+>
+  <section class="hero" data-track="hero">
+    <div class="hero-text">
+      <p class="small muted"><a href={area.href}>{area.name}</a> · {p.borough === p.town ? p.town : `${p.town}, ${p.borough}`} {p.postcode}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+    </div>
+    <div class="hero-media">
+      <Image src={hero.src} alt={hero.alt} widths={[640, 960, 1200]} sizes="(max-width: 920px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>The project</h2>
+        {p.body.map((t) => <p>{t}</p>)}
+        <p>Related: {p.uses.map((u, i) => <>{i > 0 && ', '}<a href={useLinks[u][0]}>{useLinks[u][1]}</a></>)}.</p>
+      </div>
+      <div class="stack" style="gap:12px">
+        <h2 style="font-size:22px">Specification</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th scope="row">School</th><td>{p.school}</td></tr>
+            <tr><th scope="row">Location</th><td>{p.town}, {p.postcode}</td></tr>
+            <tr><th scope="row">Product</th><td>{p.product}</td></tr>
+            {p.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+            <tr><th scope="row">Installed by</th><td>{site.company}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  {rest.length > 0 && (
+    <section class="section bg-pale">
+      <div class="wrap">
+        <h2>More photos</h2>
+        <div class="gallery">
+          {rest.map((ph, i) => <Image src={ph.src} alt={`${ph.alt}, photo ${i + 2}`} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 300px" />)}
+        </div>
+      </div>
+    </section>
+  )}
+  <section class="section">
+    <div class="wrap">
+      <h2>Other school projects</h2>
+      <div class="grid grid-wide">{related.map((r) => <ProjectCard p={r} />)}</div>
+    </div>
+  </section>
+  <ContactBlock heading="Want something similar for your school?" />
+</Base>

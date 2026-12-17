@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/sbi-logo-white.png';
+import { site, canopyTypes, buyingHelp } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-track="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col">
+        <Image src={logo} alt="SBI" width={81} height={48} />
+        <p>{site.companyLong}, designing and installing canopies since {site.founded}.</p>
+        <p>We install school canopies across London and the Home Counties: Surrey, Kent, Essex, Hertfordshire, Buckinghamshire and Berkshire.</p>
+      </div>
+      <div class="col">
+        <strong>Canopies</strong>
+        {canopyTypes.map((t) => <a href={t.href}>{t.name}</a>)}
+      </div>
+      <div class="col">
+        <strong>Buying help</strong>
+        {buyingHelp.map((b) => <a href={b.href}>{b.title}</a>)}
+        <a href="/case-studies/">School projects</a>
+        <a href="/reviews/">Reviews</a>
+      </div>
+      <div class="col">
+        <strong>Contact</strong>
+        <a href={site.phoneHref}>{site.phone} (freephone)</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>{site.hours}</span>
+        <a href="/areas/">Areas we cover</a>
+        <a href="/about/">About SBI</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; {year} {site.company}. Registered in England and Wales, company number {site.companyNumber}.</span>
+      <span><a href="/privacy/">Privacy and cookies</a> · <button type="button" class="linklike" data-consent-open>Cookie settings</button></span>
+    </div>
+  </div>
+</footer>

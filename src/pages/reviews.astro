@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { reviews } from '../data/reviews';
+import { site } from '../data/site';
+---
+<Base
+  title="SBI Customer Reviews | SBI School Canopies"
+  description="What SBI customers in London and the Home Counties say about our installers, communication and installs. Over 400 five-star Google reviews."
+  crumbs={[{ name: 'Reviews', href: '/reviews/' }]}
+>
+  <PageHero title="What SBI customers say" lead={`SBI has ${site.reviewCount} Google reviews. Customers often mention professional, friendly installers, clear communication and quick, trouble-free installs.`} />
+  <section class="section">
+    <div class="wrap">
+      <p class="note" style="max-width:46em">These are reviews from SBI customers in London and the Home Counties for canopies, awnings and repairs. They are general SBI reviews, not reviews of school projects. Quotes are in the customers' own words, shortened in places (shown with …).</p>
+      <div class="grid">
+        {reviews.map((r) => (
+          <figure class="review">
+            <blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
+            <figcaption><strong>{r.name}</strong>, {r.place} · {r.job} · {r.date}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="small muted">Source: SBI's Google reviews. See our <a href="/case-studies/">school projects</a> for examples of our school work.</p>
+    </div>
+  </section>
+  <ContactBlock />
+</Base>

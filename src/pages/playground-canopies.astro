@@ -1,0 +1,41 @@
+---
+import UsePage from '../components/UsePage.astro';
+import { byUse } from '../data/projects';
+import { photo } from '../lib/photos';
+const faqs = [
+  { q: 'How big can a playground canopy be?', a: 'Our 35mm system reaches up to 6m out from the wall or front posts, and there is no set limit on length because long canopies are built in bays. Our longest single school canopy so far is 30.5m, at Parish Church Junior School in Croydon.' },
+  { q: 'Does a playground canopy need to be fixed to the school building?', a: 'No. A canopy can be fixed to the wall of a building or stand on its own posts in the middle of a playground. Free-standing canopies need deeper foundations, which we confirm at the site survey.' },
+  { q: 'Which roof colour is best for a playground?', a: 'Opal is the most popular choice for schools. It lets daylight through but takes the glare and heat out of direct sun. Clear keeps the space brightest, and bronze gives the most shade.' },
+  { q: 'Are the posts safe for young children?', a: 'We can fit padded safety covers to the posts at child height, as we did at City of London Academy Southwark and several primary schools.' },
+  { q: 'How long does a playground canopy last?', a: 'Our aluminium and polycarbonate canopies come with a 10-year guarantee and a 25-year life expectancy.' },
+  { q: 'Do we need planning permission for a playground canopy?', a: 'Not always. Many school canopies can be built under permitted development (Class M), but it depends on the site and design. Our planning permission guide explains what to check.' },
+];
+---
+<UsePage
+  title="Playground canopies for schools"
+  metaTitle="Playground Canopies for Schools | London & Home Counties | SBI"
+  description="Playground canopies for primary and secondary schools in London and the Home Counties. Opal polycarbonate roofs, aluminium frames, 10-year guarantee. Free site survey."
+  path="/playground-canopies/"
+  crumb="Playground canopies"
+  lead="Covered play space that stays usable in rain and strong sun, so break times, PE and outdoor learning can carry on outside."
+  hero={photo('school-canopy-croydon-surrey-spring-park-primary-school-1.webp')}
+  projects={byUse('playground').slice(0, 9)}
+  projectsHeading="Playground canopies we've installed"
+  faqs={faqs}
+>
+  <h2>Why schools add a playground canopy</h2>
+  <p>A playground canopy gives you a dry, shaded area that can be used every day of the year. On wet days it means break time can still happen outside instead of in a crowded hall. In summer it gives children somewhere to get out of the sun, which matters more each year in London and the South East.</p>
+  <p>Schools also use the space under a canopy for outdoor lessons, lining up, wet play kit, bikes and scooters, and as a waiting area for parents at pick-up.</p>
+
+  <h2>What we build</h2>
+  <p>Our school canopies have aluminium frames and structured polycarbonate roofs. Aluminium doesn't rust and needs very little upkeep, and polycarbonate is far tougher than glass, so a stray ball won't break it. The roof sheets come in clear, opal or bronze, and the frame can be powder coated in white, anthracite grey or any colour to match the school.</p>
+  <ul>
+    <li><strong>Wall-mounted canopies</strong> run along the side of a classroom block, often outside early years or Key Stage 1 rooms.</li>
+    <li><strong>Free-standing canopies</strong> stand on their own posts, out in the playground, like the 24.6m canopy at Spring Park Primary School.</li>
+    <li><strong>Apex canopies</strong> have two roof slopes back to back, for a central shelter open on all sides, like the one at St Dominic's in Hackney.</li>
+  </ul>
+
+  <h2>Planning the space</h2>
+  <p>At the site survey we look at how the area is used now, where water runs off, where the posts can go without blocking play or fire routes, and how far the canopy needs to reach. We also check for drains, cables and tree roots where the foundations will go. You then get a drawing and a fixed written quote.</p>
+  <p>If you're working out how to pay for it, see <a href="/funding-school-canopies/">funding a school canopy</a> and <a href="/school-canopy-costs/">what a canopy costs</a>. For the planning rules, read <a href="/planning-permission-school-canopies/">do school canopies need planning permission?</a></p>
+</UsePage>

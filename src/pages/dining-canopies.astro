@@ -1,0 +1,29 @@
+---
+import UsePage from '../components/UsePage.astro';
+import { byUse } from '../data/projects';
+import { photo } from '../lib/photos';
+const faqs = [
+  { q: 'Can we put picnic tables under a school canopy?', a: 'Yes. A canopy 4m deep or more gives room for a row of picnic tables with space to walk past. We plan post positions around the seating you want.' },
+  { q: 'Should we choose a canopy or an awning for outdoor dining?', a: 'A fixed canopy gives year-round rain cover and needs no operating. A retractable awning gives shade in summer and folds away when not needed. Many schools choose a canopy for lunch queues and seating, and awnings for shade outside classrooms.' },
+  { q: 'Can a dining canopy join onto the hall?', a: 'Yes. A canopy fixed to the dining hall wall can cover both the queue at the door and outdoor tables, and can link to a covered walkway.' },
+];
+---
+<UsePage
+  title="Dining canopies and outdoor eating areas"
+  metaTitle="School Dining Canopies & Outdoor Eating Areas | SBI"
+  description="Canopies over outdoor seating and lunch queues for schools in London and the Home Counties. Ease pressure on the dining hall. Free site survey."
+  path="/dining-canopies/"
+  crumb="Dining canopies"
+  lead="Covered outdoor seating and lunch queues, so more pupils can eat outside and the hall is less crowded."
+  hero={photo('school-canopy-croydon-surrey-parish-church-ce-junior-school-2.webp')}
+  projects={byUse('dining')}
+  projectsHeading="Canopies and awnings over outdoor seating"
+  faqs={faqs}
+>
+  <h2>Taking pressure off the dining hall</h2>
+  <p>Lunchtime is often the tightest part of the school day. Halls are full, sittings run back to back and queues spill outside. A canopy over an outdoor eating area adds covered seats without building work inside, and keeps queues dry.</p>
+  <p>The same space works for the rest of the day too: outdoor lessons, clubs, events and a dry spot at pick-up.</p>
+
+  <h2>What we install</h2>
+  <p>For year-round cover we fit fixed aluminium and polycarbonate canopies, wall-mounted or free-standing, sized around the tables you want to use. At Parish Church Junior School in Croydon, picnic tables sit under a canopy 4m deep. For summer shade over seating, a retractable awning can work well; Perry Mount Primary School in Forest Hill has a 7m weinor cassette awning over its outdoor tables. See <a href="/school-awnings/">school awnings</a> for more.</p>
+</UsePage>

@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { heroFor } from '../lib/photos';
+interface Props { p: Project }
+const { p } = Astro.props;
+const hero = heroFor(p.photoPrefix);
+---
+<a class="project" href={`/case-studies/${p.slug}/`}>
+  <Image src={hero.src} alt={hero.alt} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 400px" />
+  <div>
+    <h3>{p.school}, {p.town}</h3>
+    <p>{p.summary}</p>
+  </div>
+</a>

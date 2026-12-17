@@ -1,0 +1,32 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import { byArea } from '../../data/projects';
+const list = byArea('london');
+const boroughs = [...new Set(list.map((p) => p.borough))].sort();
+---
+<AreaPage
+  name="London"
+  path="/areas/london/"
+  metaTitle="School Canopies in London | Playground Canopies & Walkways | SBI"
+  description="School canopies, covered walkways and awnings for London schools. Projects in Lambeth, Lewisham, Southwark, Greenwich, Hackney, Haringey, Newham and Tower Hamlets."
+  title="School canopies in London"
+  lead="We've installed canopies, walkways and awnings at primary schools, nurseries and academies across London, from Haringey to Streatham."
+  projects={list}
+  reviewPicks={['jen', 'dt', 'tom']}
+  heroPrefix="school-canopy-walworth-london-townsend-primary-school"
+>
+  <h2>Canopies for London school sites</h2>
+  <p>London schools often have small playgrounds, old buildings and neighbours close by. Most of our school work is in London, so we're used to fitting canopies into tight spaces, working around Victorian school buildings, and planning deliveries and parking on busy streets.</p>
+  <p>We've completed school projects in {boroughs.join(', ')}, as well as in Croydon and Sutton in south London. That includes a 22.1m playground canopy at New City Primary School in Newham, linked canopies at Christ Church Primary School in Forest Hill, and a second canopy for a returning primary school in Streatham.</p>
+
+  <h2>Planning in London</h2>
+  <p>In London the local planning authority is your borough council, or the City of London. Each borough has its own conservation areas, Article 4 directions and validation list, and many London schools are in conservation areas or near listed buildings. Our <a href="/planning-permission-school-canopies/">planning permission guide</a> explains what to check, including the 5 metre rule for canopies near neighbouring homes.</p>
+
+  <h2>What we install in London</h2>
+  <ul>
+    <li><a href="/playground-canopies/">Playground canopies</a>, wall-mounted or free-standing</li>
+    <li><a href="/covered-walkways/">Covered walkways</a> and entrance canopies</li>
+    <li><a href="/outdoor-classroom-canopies/">Outdoor classroom canopies</a> for early years and nursery</li>
+    <li><a href="/school-awnings/">School awnings</a> and Dutch canopies for classroom windows</li>
+  </ul>
+</AreaPage>
