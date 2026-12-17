@@ -28,8 +28,8 @@ npm run check     # after a build: internal links, images, h1/title/description/
 ## Analytics
 
 GA4 only loads after the visitor accepts analytics cookies (Consent Mode v2, default
-denied), and only once `ga4Id` in `src/data/site.ts` is a real ID (it's a placeholder
-now, so nothing loads). Two events fire on every tel: and mailto: click:
+denied), and only once `ga4Id` in `src/data/site.ts` is a real ID (it is set to
+G-330BB3TMH6; a G-XXXX placeholder switches analytics off). Two events fire on every tel: and mailto: click:
 
 - `click_to_call`
 - `click_to_email`

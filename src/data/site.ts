@@ -13,9 +13,9 @@ export const site = {
   hours: 'Open 24 hours, every day',
   reviewCount: '400+',
   mainSite: 'https://sbiproducts.co.uk/',
-  // GA4 measurement ID. Leave as the placeholder until the new GA4 property
-  // exists: while it starts with G-XXXX no analytics code loads at all.
-  ga4Id: 'G-XXXXXXXXXX',
+  // GA4 measurement ID (dedicated SBI school canopies property). Set it back to
+  // a G-XXXX placeholder to switch analytics off entirely.
+  ga4Id: 'G-330BB3TMH6',
   areas: ['London', 'Surrey', 'Kent', 'Essex', 'Hertfordshire', 'Buckinghamshire', 'Berkshire'],
 };
 
