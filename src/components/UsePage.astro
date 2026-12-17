@@ -1,0 +1,73 @@
+---
+// Shared layout for the canopy type pages.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBlock from './ContactBlock.astro';
+import ProjectCard from './ProjectCard.astro';
+import CanopySpecs from './CanopySpecs.astro';
+import Faq from './Faq.astro';
+import Steps from './Steps.astro';
+import { site } from '../data/site';
+import { serviceSchema, faqSchema } from '../lib/schema';
+import type { Project } from '../data/projects';
+import type { Photo } from '../lib/photos';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description: string;
+  path: string;
+  crumb: string;
+  lead: string;
+  hero: Photo;
+  projects: Project[];
+  projectsHeading: string;
+  faqs: { q: string; a: string }[];
+  specs?: boolean;
+}
+const { title, metaTitle, description, path, crumb, lead, hero, projects, projectsHeading, faqs, specs = true } = Astro.props;
+---
+<Base
+  title={metaTitle}
+  description={description}
+  crumbs={[{ name: crumb, href: path }]}
+  schema={[serviceSchema(crumb, description, path), faqSchema(faqs)]}
+>
+  <section class="hero" data-track="hero">
+    <div class="hero-text">
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/contact/">Request a free site survey</a>
+        <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <Image src={hero.src} alt={hero.alt} widths={[640, 960, 1200]} sizes="(max-width: 920px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <slot />
+    </div>
+  </section>
+
+  {specs && <CanopySpecs />}
+
+  <section class="section bg-pale">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>{projectsHeading}</h2>
+        <a href="/case-studies/" class="more">All school projects</a>
+      </div>
+      <div class="grid grid-wide">
+        {projects.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <Steps />
+  <Faq faqs={faqs} />
+  <ContactBlock />
+</Base>

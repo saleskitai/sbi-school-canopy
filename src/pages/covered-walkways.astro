@@ -1,0 +1,33 @@
+---
+import UsePage from '../components/UsePage.astro';
+import { byUse } from '../data/projects';
+import { photo } from '../lib/photos';
+const faqs = [
+  { q: 'How wide should a school covered walkway be?', a: 'It depends on how many pupils use the route at once. We measure the route and talk through peak times, such as lunch and home time, at the site survey.' },
+  { q: 'Can a covered walkway join two buildings?', a: 'Yes. A walkway can run from one building to another, from a gate to the main entrance, or across a playground. It can be fixed to a wall along part of its length and free-standing for the rest.' },
+  { q: 'Will a walkway make the classrooms darker?', a: 'Polycarbonate roofs let daylight through. Clear sheets keep the most light; opal sheets spread it and cut glare. Where a walkway runs past windows we can discuss which works best.' },
+  { q: 'Do walkways need lighting?', a: 'LED lighting can be built into the canopy frame, which is useful for routes used on dark winter afternoons.' },
+  { q: 'Is a covered walkway exempt from Building Regulations?', a: 'A ground-level covered way of no more than 30 square metres is usually exempt. Larger ones may need approval. See our planning guide and check with your building control body.' },
+];
+---
+<UsePage
+  title="Covered walkways for schools"
+  metaTitle="Covered Walkways for Schools | London & Home Counties | SBI"
+  description="Covered walkway canopies for schools: dry routes between buildings, entrances and dining halls. Aluminium and polycarbonate, made to measure. Free site survey."
+  path="/covered-walkways/"
+  crumb="Covered walkways"
+  lead="Dry, well-lit routes between buildings, entrances and the dining hall, made to fit your site."
+  hero={photo('school-canopy-forest-hill-london-christ-church-primary-school-1.webp')}
+  projects={byUse('walkway')}
+  projectsHeading="Walkways and entrance canopies we've installed"
+  faqs={faqs}
+>
+  <h2>Why schools cover their routes</h2>
+  <p>Many schools are spread across several buildings, and pupils move between them many times a day. A covered walkway keeps them dry on the way to lessons, assemblies and lunch, and stops wet floors and muddy corridors at every door.</p>
+  <p>Walkways are also useful at the main entrance, where parents and pupils wait at the start and end of the day, and along the route from the gate to reception.</p>
+
+  <h2>How we design a walkway</h2>
+  <p>A walkway is mostly about the route. We look at how wide it needs to be at the busiest times, where it meets doors and steps, which way the rain falls and drains, and where posts can go without narrowing paths or fire exits. We can fix one side to a building and stand the other on posts, or build the whole run free-standing.</p>
+  <p>Most walkways use our 16mm system, which suits spans up to 4m. Posts can be fitted with padded safety covers, and LED lighting can be added for dark winter afternoons.</p>
+  <p>At Christ Church Primary School in Forest Hill we designed several canopies as one scheme, including a covered run across the playground. At Noel Park Primary School in Haringey a black-framed canopy runs past the main entrance.</p>
+</UsePage>

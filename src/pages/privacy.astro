@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="Privacy and Cookies | SBI School Canopies"
+  description="How SBI School Canopies uses your information and cookies."
+  crumbs={[{ name: 'Privacy and cookies', href: '/privacy/' }]}
+>
+  <PageHero title="Privacy and cookies" />
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note">Last updated: December 2026.</p>
+      <h2>Who we are</h2>
+      <p>This website is run by {site.company} (company number {site.companyNumber}). Contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or on {site.phone}.</p>
+      <h2>Information you send us</h2>
+      <p>If you email or call us, we use your name, contact details and what you tell us about your school to reply, arrange a survey and send a quote. We keep enquiry records for as long as we need them for that, and for our accounts and guarantees if you become a customer. We don't sell your information.</p>
+      <h2>Cookies and analytics</h2>
+      <p>This site has no forms and sets no cookies unless you choose to. If you accept analytics, we use Google Analytics 4 to understand how visitors find and use the site, including clicks on our phone number and email address. Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_*</code>) that last up to two years. If you reject, Google Analytics does not load.</p>
+      <p>We remember your choice in your browser's local storage. You can change it at any time with <button type="button" class="linklike" data-consent-open>cookie settings</button>.</p>
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete the information we hold about you by contacting us. If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/">ico.org.uk</a>.</p>
+    </div>
+  </section>
+</Base>

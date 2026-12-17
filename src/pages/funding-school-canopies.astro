@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { faqSchema } from '../lib/schema';
+const path = '/funding-school-canopies/';
+const faqs = [
+  { q: 'Can we use devolved formula capital for a canopy?', a: 'Devolved formula capital is given to schools to spend on their own capital priorities, so a canopy can be a good use of it. Check your school or trust\u2019s finance rules and your allocation for the year.' },
+  { q: 'Can we bid to the Condition Improvement Fund for a canopy?', a: 'CIF is mainly for keeping school buildings safe and in good condition, plus a small number of expansion projects. A new canopy on its own is unlikely to be a strong bid. Read the DfE\u2019s information for applicants for the current round before you apply.' },
+  { q: 'Can a PTA pay for a school canopy?', a: 'Yes. Many canopies are paid for in part or in full by parent associations. A fixed quote, a drawing and photos of similar projects make the fundraising target clear.' },
+  { q: 'Can the cost be split across two budget years?', a: 'Talk to us. We can phase larger schemes, for example one canopy this year and a linked walkway next year, so each part fits a budget.' },
+];
+---
+<Base
+  title="Funding a School Canopy: Capital, CIF and PTA Options | SBI"
+  description="How schools pay for canopies: devolved formula capital, trust and local authority budgets, the Condition Improvement Fund, PTA fundraising and grants. A guide for bursars."
+  crumbs={[{ name: 'Funding a canopy', href: path }]}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero title="How schools fund a canopy" lead="Most school canopies are paid for from the school's own capital budget, sometimes topped up by the PTA or a grant. Here are the main routes, and what we provide to help." />
+  <section class="section">
+    <div class="wrap prose">
+      <p class="note"><strong>Last checked: December 2026.</strong> Funding rules change each year. Check the current DfE guidance, or ask your trust or local authority, before you commit.</p>
+
+      <h2>1. Devolved formula capital (DFC)</h2>
+      <p>Each year the Department for Education gives schools a small capital allocation, known as devolved formula capital, to spend on their own priorities for buildings and equipment. The amount depends on the size of the school. Because it's the school's own budget, it's often the simplest way to pay for a canopy, and some schools save it over more than one year for a bigger project.</p>
+      <p>You can find each school's figure in the DfE's <a href="https://www.gov.uk/guidance/school-capital-funding" rel="noopener">school capital funding</a> allocations.</p>
+
+      <h2>2. Trust or local authority capital</h2>
+      <p>Local authorities and larger multi-academy trusts receive school condition allocations to look after their schools' buildings. If your school is part of one, ask whether a canopy can be included in the trust's or council's capital programme, especially if it's linked to a safety or condition need such as a slippery route between buildings.</p>
+
+      <h2>3. The Condition Improvement Fund (CIF)</h2>
+      <p>CIF is an annual bidding round for eligible academies in single-academy trusts and smaller trusts, voluntary aided schools and sixth-form colleges. It's mainly for keeping buildings safe and in good working order, with a small number of expansion projects. A new canopy on its own is rarely a strong CIF bid, but cover may form part of a wider project. The round for 2027 to 2028 is open now; read the <a href="https://www.gov.uk/guidance/condition-improvement-fund" rel="noopener">CIF guidance on GOV.UK</a> for the rules and deadlines.</p>
+
+      <h2>4. PTA and community fundraising</h2>
+      <p>Many school canopies are part or fully funded by a parent and teacher association. A clear target helps: a fixed quote, a drawing of the canopy and photos of similar projects. We can provide all three.</p>
+
+      <h2>5. Grants</h2>
+      <p>Local charitable trusts, community foundations, housing associations and businesses sometimes fund outdoor improvements, especially where the space will also be used by the community. Each has its own rules, so check eligibility first.</p>
+
+      <h2>What we provide for your budget or bid</h2>
+      <ul>
+        <li>A free site survey and a fixed written quote</li>
+        <li>A drawing of the canopy on your site, for governors, trustees or funders</li>
+        <li>Product details, including the 10-year guarantee and 25-year life expectancy</li>
+        <li>Photos and details of <a href="/case-studies/">similar school projects</a></li>
+        <li>Options to phase a larger scheme over more than one budget year</li>
+      </ul>
+      <p>Schools often plan capital spend around the financial year and book installs for the summer holidays, so it helps to get a quote in the spring term. See <a href="/school-canopy-costs/">what affects the cost</a> and <a href="/installation-process/">how installation works</a>.</p>
+    </div>
+  </section>
+  <Faq faqs={faqs} heading="Funding questions" />
+  <ContactBlock heading="Get a quote for your budget" text="Tell us your school, postcode and roughly what you'd like covered, and we'll arrange a survey and a fixed quote." />
+</Base>

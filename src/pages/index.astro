@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Reviews from '../components/Reviews.astro';
+import Steps from '../components/Steps.astro';
+import { site, canopyTypes, buyingHelp } from '../data/site';
+import { bySlug, projects } from '../data/projects';
+import { photo } from '../lib/photos';
+
+const hero = photo('school-canopy-streatham-london-1.webp');
+const featured = ['primary-school-streatham', 'parish-church-junior-school-croydon', 'horton-kirby-primary-school-dartford'].map(bySlug);
+const types = canopyTypes.slice(0, 4).map((t) => ({ ...t, img: photo(t.photo) }));
+---
+<Base
+  title="School Canopies in London & the Home Counties | SBI"
+  description="Playground canopies, covered walkways and outdoor classroom canopies for schools in London, Surrey, Kent and the Home Counties. Free site survey. Call 0800 074 2721."
+  ogImage="/og-home.jpg"
+>
+  <section class="hero" data-track="hero">
+    <div class="hero-text">
+      <h1>School canopies for London and the Home Counties</h1>
+      <p class="lead">Playground canopies, covered walkways and outdoor classrooms, surveyed, designed and installed by SBI. Built for years of everyday school use.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/contact/">Request a free site survey</a>
+        <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+      <div class="trust">
+        <span><strong>{site.reviewCount}</strong> Google reviews</span>
+        <span><strong>Since {site.founded}</strong> installing canopies</span>
+        <span><strong>10-year</strong> canopy guarantee</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <Image src={hero.src} alt="School canopy over a playground at a primary school in Streatham, London" widths={[640, 960, 1500]} sizes="(max-width: 920px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section" id="types">
+    <div class="wrap">
+      <h2>Canopies built around the school day</h2>
+      <div class="grid">
+        {types.map((t) => (
+          <a class="card-link" href={t.href}>
+            <Image src={t.img.src} alt={t.img.alt} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 300px" />
+            <h3>{t.name}</h3>
+            <p>{t.line}</p>
+            <span class="more">See {t.short}</span>
+          </a>
+        ))}
+      </div>
+      <p class="muted small">Need shade over classroom windows instead? See our <a href="/school-awnings/">school awnings</a>.</p>
+    </div>
+  </section>
+
+  <section class="section bg-green">
+    <div class="wrap">
+      <h2>Help for bursars and business managers</h2>
+      <div class="grid">
+        {buyingHelp.map((h) => (
+          <a class="panel" href={h.href}>
+            <h3>{h.title}</h3>
+            <p>{h.line}</p>
+            <span class="more">Read more</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Steps />
+
+  <section class="section bg-pale" id="projects">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Recent school projects</h2>
+        <a href="/case-studies/" class="more">All {projects.length} school projects</a>
+      </div>
+      <div class="grid grid-wide">
+        {featured.map((p) => <ProjectCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="section bg-pale" id="areas">
+    <div class="wrap">
+      <h2>Where we install</h2>
+      <p class="lead">We survey and fit school canopies across London and the Home Counties. Our school projects so far are in London, Kent and the Surrey border.</p>
+      <div class="chips">
+        <a class="pill" href="/areas/london/">London</a>
+        <a class="pill" href="/areas/kent/">Kent</a>
+        <a class="pill" href="/areas/surrey/">Surrey</a>
+        <span class="pill">Essex</span>
+        <span class="pill">Hertfordshire</span>
+        <span class="pill">Buckinghamshire</span>
+        <span class="pill">Berkshire</span>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>

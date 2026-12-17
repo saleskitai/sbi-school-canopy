@@ -1,0 +1,36 @@
+---
+import UsePage from '../components/UsePage.astro';
+import { byUse } from '../data/projects';
+import { photo } from '../lib/photos';
+const faqs = [
+  { q: 'What size should an outdoor classroom canopy be?', a: 'Allow enough cover for a class to sit or work in groups with their equipment. A canopy of around 4m deep along a classroom wall gives a useful teaching space; we size it to your class numbers and the area available.' },
+  { q: 'Can an outdoor classroom canopy go outside an early years room?', a: 'Yes. This is one of the most common uses. A canopy outside nursery or reception rooms lets children move freely between indoors and outdoors in most weather, which suits the EYFS approach to outdoor learning.' },
+  { q: 'Will it be too hot under the canopy in summer?', a: 'An opal or bronze roof cuts the glare and heat of direct sun while letting daylight through. The sides stay open, so air moves freely.' },
+  { q: 'Can we add lighting?', a: 'Yes. LED lighting can be built into the frame so the space can be used on dull days and winter afternoons.' },
+];
+---
+<UsePage
+  title="Outdoor classroom canopies"
+  metaTitle="Outdoor Classroom Canopies for Schools & Nurseries | SBI"
+  description="Outdoor classroom canopies for primary schools, nurseries and EYFS settings in London and the Home Counties. Sheltered teaching space all year. Free site survey."
+  path="/outdoor-classroom-canopies/"
+  crumb="Outdoor classrooms"
+  lead="A sheltered teaching space outside the classroom door, for early years, outdoor lessons and forest school, usable all year."
+  hero={photo('school-canopy-tunbridge-wells-kent-st-james-church-of-england-primary-school-1.webp')}
+  projects={byUse('classroom')}
+  projectsHeading="Outdoor learning canopies we've installed"
+  faqs={faqs}
+>
+  <h2>Teaching outside, whatever the weather</h2>
+  <p>Outdoor learning only works if you can rely on it. A canopy outside a classroom gives teachers a space they can plan lessons around, not just use on fine days. Children can paint, build, read and explore outside, and equipment can stay set up.</p>
+  <p>For nurseries and reception classes, a canopy outside the room supports free flow between indoors and outdoors, which is central to early years practice. Several of our projects, such as Townsend Primary School in Walworth and St Barnabas Pre-school in Sutton, shelter exactly this kind of space.</p>
+
+  <h2>What makes a good outdoor classroom canopy</h2>
+  <ul>
+    <li><strong>Enough depth</strong> to keep rain off children and equipment when it blows in from the side. Our 35mm system reaches up to 6m.</li>
+    <li><strong>Plenty of light.</strong> Opal polycarbonate keeps the space bright without glare.</li>
+    <li><strong>Posts in the right places</strong>, clear of play equipment and movement routes, with padded covers if needed.</li>
+    <li><strong>Drainage</strong> that takes water away from the play surface and doors.</li>
+  </ul>
+  <p>At St James' Church of England Primary School in Tunbridge Wells we fitted a free-standing 20m canopy over a play and learning area, with planters and picnic benches underneath.</p>
+</UsePage>

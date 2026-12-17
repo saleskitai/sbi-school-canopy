@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { byArea } from '../../data/projects';
+const pages = [
+  { name: 'London', href: '/areas/london/', n: byArea('london').length, line: 'Lambeth, Lewisham, Southwark, Greenwich, Hackney, Haringey, Newham, Tower Hamlets' },
+  { name: 'Surrey', href: '/areas/surrey/', n: byArea('surrey').length, line: 'Croydon and Sutton, on the Surrey border' },
+  { name: 'Kent', href: '/areas/kent/', n: byArea('kent').length, line: 'Dartford, Swanley, Tunbridge Wells' },
+];
+---
+<Base
+  title="Areas We Cover: School Canopies in London & the Home Counties | SBI"
+  description="SBI installs school canopies across London and the Home Counties: Surrey, Kent, Essex, Hertfordshire, Buckinghamshire and Berkshire."
+  crumbs={[{ name: 'Areas', href: '/areas/' }]}
+>
+  <PageHero title="Where we install school canopies" lead="We survey and install school canopies across London and the Home Counties." />
+  <section class="section">
+    <div class="wrap">
+      <h2>Areas with school projects</h2>
+      <div class="grid">
+        {pages.map((p) => (
+          <a class="panel" href={p.href} style="border:1px solid var(--line)">
+            <h3>{p.name}</h3>
+            <p>{p.n} school projects: {p.line}</p>
+            <span class="more">School canopies in {p.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section bg-pale">
+    <div class="wrap">
+      <h2>Also covered</h2>
+      <p class="lead">We also survey and install school canopies in Essex, Hertfordshire, Buckinghamshire and Berkshire. Call or email with your school's postcode to arrange a visit.</p>
+      <div class="chips"><span class="pill">Essex</span><span class="pill">Hertfordshire</span><span class="pill">Buckinghamshire</span><span class="pill">Berkshire</span></div>
+    </div>
+  </section>
+  <ContactBlock />
+</Base>

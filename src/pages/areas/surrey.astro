@@ -1,0 +1,30 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import { byArea } from '../../data/projects';
+---
+<AreaPage
+  name="Surrey"
+  path="/areas/surrey/"
+  metaTitle="School Canopies in Surrey, Croydon & Sutton | SBI"
+  description="School canopies for Surrey and the Surrey border. Projects at Spring Park and Parish Church schools in Croydon and St Barnabas Pre-school in Sutton. Free site survey."
+  title="School canopies in Surrey"
+  lead="We install school canopies across Surrey. Our nearest school projects are in Croydon and Sutton, on the Surrey border."
+  projects={byArea('surrey')}
+  reviewPicks={['tom', 'jen', 'maureen']}
+  heroPrefix="school-canopy-croydon-surrey-parish-church-ce-junior-school"
+>
+  <h2>Canopies for Surrey and border schools</h2>
+  <p>Our work on the Surrey border includes some of our largest school canopies. At Parish Church (CE) Junior School in Croydon we fitted three canopies of 30.5m, 23.9m and 11.5m, each 4m deep. At Spring Park Primary School, also in Croydon, a free-standing canopy runs 24.6m. In Sutton we gave St Barnabas Pre-school a covered area outside its hall.</p>
+  <p>Croydon and Sutton are London boroughs with Surrey postal addresses, so for planning they come under the London rules. For schools in the county of Surrey itself, see below.</p>
+
+  <h2>Planning in Surrey</h2>
+  <p>Surrey has two tiers of council. Surrey County Council decides applications for work on its own property, including its schools, under Regulation 3. Most other applications, including most academies, go to the borough or district council. Many school canopies can go ahead without an application under Class M permitted development; our <a href="/planning-permission-school-canopies/">planning permission guide</a> explains the checks.</p>
+
+  <h2>What we install in Surrey</h2>
+  <ul>
+    <li><a href="/playground-canopies/">Playground canopies</a>, including long free-standing canopies</li>
+    <li><a href="/dining-canopies/">Canopies over outdoor seating</a></li>
+    <li><a href="/outdoor-classroom-canopies/">Outdoor classroom canopies</a> for nurseries and pre-schools</li>
+    <li><a href="/covered-walkways/">Covered walkways</a></li>
+  </ul>
+</AreaPage>

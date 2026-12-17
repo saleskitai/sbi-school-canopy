@@ -1,0 +1,38 @@
+[
+ {
+  "q": "Do schools need planning permission for a playground canopy?",
+  "a": "Not always. Schools in England have permitted development rights under Class M of the GPDO to put up new buildings and extensions, and a canopy counts as a building. You'll need permission if the school site includes a listed building, the canopy is within 5 metres of a neighbouring home's boundary, it would stop a playing field still in use being used, the footprint allowance is used up, or permitted development rights have been removed for the site."
+ },
+ {
+  "q": "Do the planning rules for home canopies and carports apply to schools?",
+  "a": "No. Rules for houses (householder permitted development) are completely different from the rules for schools. Use Class M of Part 7, not the householder rules."
+ },
+ {
+  "q": "Is a canopy attached to the school treated differently from a freestanding one?",
+  "a": "Yes, slightly. An attached canopy is an extension, so within 10 metres of the boundary it can't be higher than the building it's fixed to or 5 metres, whichever is lower. A freestanding canopy is a new building, with a limit of 5 metres within 10 metres of the boundary or 6 metres elsewhere."
+ },
+ {
+  "q": "Our school is in a conservation area. Can we still build a canopy without permission?",
+  "a": "Possibly. Class M still applies in conservation areas, but both freestanding canopies and attached ones must use materials similar in appearance to the existing buildings. Works to trees may also need consent. Talk to the council's conservation officer early."
+ },
+ {
+  "q": "There's a listed building next to the school. Do we need listed building consent?",
+  "a": "Not just because it's nearby. Listed building consent is for works affecting a listed building itself. If the listed building is on the school site, Class M doesn't apply and you'll need planning permission, and if you're applying anyway, the council will consider the effect on the listed building's setting."
+ },
+ {
+  "q": "Our school is in the Green Belt. Does that change anything?",
+  "a": "Not for permitted development. Class M doesn't exclude Green Belt land. Green Belt policy only comes into play if you need to make a planning application."
+ },
+ {
+  "q": "What is a Lawful Development Certificate and do we need one?",
+  "a": "It's a formal decision from the council that the work you've described and drawn would be lawful without a planning application. It's optional, but it gives the school and its governors written confirmation."
+ },
+ {
+  "q": "Does the 250 square metre limit mean we can build a canopy up to 250 square metres?",
+  "a": "Not on its own. The allowance is cumulative. It covers everything built under Class M since 21 April 2021, and it's 25% of the existing buildings' footprint or 250 square metres, whichever is greater. The other checks, such as boundaries and playing fields, still apply."
+ },
+ {
+  "q": "How long does a planning application take if we do need one?",
+  "a": "The council's statutory target for a non-major application is 8 weeks from when the application is validated. Allow extra time before that for drawings and surveys, and after it for any conditions that must be met before work starts."
+ }
+]

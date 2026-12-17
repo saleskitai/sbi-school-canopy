@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Reviews from '../components/Reviews.astro';
+---
+<Base
+  title="Book a Free School Canopy Site Survey | SBI"
+  description="Call 0800 074 2721 (open 24 hours) or email sales@sbischoolcanopy.co.uk to book a free site survey for a school canopy in London or the Home Counties."
+  crumbs={[{ name: 'Contact', href: '/contact/' }]}
+>
+  <PageHero title="Book a free site survey" lead="Call free or email, and we'll arrange a visit to measure up and talk through what your school needs." />
+  <ContactBlock heading="Call or email" />
+  <section class="section bg-pale">
+    <div class="wrap prose">
+      <h2>What to tell us</h2>
+      <ul>
+        <li>The school's name and postcode</li>
+        <li>What you'd like covered, such as a playground, walkway, entrance or outdoor classroom</li>
+        <li>Rough sizes, if you know them</li>
+        <li>Any deadline, such as a summer holiday install or a funding date</li>
+        <li>Photos of the area, if you're emailing</li>
+      </ul>
+      <p>We cover London and the Home Counties: Surrey, Kent, Essex, Hertfordshire, Buckinghamshire and Berkshire.</p>
+    </div>
+  </section>
+  <Reviews picks={['tom', 'maureen', 'dt']} />
+</Base>

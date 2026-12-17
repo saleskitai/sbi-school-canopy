@@ -1,0 +1,28 @@
+---
+---
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We'd like to use Google Analytics cookies to see how visitors use this site, so we can improve it. They're off unless you accept. <a href="/privacy/">Privacy and cookies</a></p>
+  <div class="btns">
+    <button type="button" class="accept" data-consent="granted">Accept analytics</button>
+    <button type="button" class="reject" data-consent="denied">Reject</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.getElementById('consent');
+    var choice = null;
+    try { choice = localStorage.getItem('sbi-consent'); } catch (e) {}
+    if (!choice) box.hidden = false;
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-consent');
+      if (!v) return;
+      try { localStorage.setItem('sbi-consent', v); } catch (err) {}
+      box.hidden = true;
+      if (v === 'granted') window.sbiLoadAnalytics();
+      else window.gtag('consent', 'update', { analytics_storage: 'denied' });
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-consent-open]')) box.hidden = false;
+    });
+  })();
+</script>

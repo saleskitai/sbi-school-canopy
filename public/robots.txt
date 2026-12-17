@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Search and AI search crawlers are welcome.
+# Training-only bots (GPTBot, Google-Extended, CCBot) are allowed too, per the
+# build plan's recommendation; add a Disallow block here if Leo decides otherwise.
+
+Sitemap: https://sbischoolcanopy.co.uk/sitemap-index.xml

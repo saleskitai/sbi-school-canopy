@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { faqSchema } from '../lib/schema';
+const path = '/school-canopy-costs/';
+const faqs = [
+  { q: 'How much does a school canopy cost?', a: 'It depends mainly on the size, whether it is wall-mounted or free-standing, the ground it sits on and access to the site. After a free site survey we give a fixed written price for your canopy.' },
+  { q: 'Is the site survey free?', a: 'Yes. We visit, measure up and talk it through with no charge and no obligation.' },
+  { q: 'Is a free-standing canopy more expensive than a wall-mounted one?', a: 'Usually, yes, for the same roof area. A free-standing canopy needs posts and foundations on both sides instead of fixing to a wall on one side.' },
+  { q: 'Does a coloured frame cost more?', a: 'White is the standard frame colour. Other RAL colours, such as anthracite grey or a school colour, are available and we include them in the quote.' },
+];
+// TODO (James): add typical price ranges by canopy type and size once SBI
+// confirms them. Don't publish figures until then.
+---
+<Base
+  title="School Canopy Costs: What Affects the Price | SBI"
+  description="What a school canopy costs depends on size, type, ground and access. See what drives the price and how to get a fixed quote after a free site survey."
+  crumbs={[{ name: 'Canopy costs', href: path }]}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero title="What does a school canopy cost?" lead="Every school site is different, so we price each canopy after a free site survey and give you a fixed written quote. Here's what affects the price." />
+  <section class="section">
+    <div class="wrap prose">
+      <h2>What affects the price</h2>
+      <table>
+        <thead><tr><th scope="col">Factor</th><th scope="col">Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Size</strong></td><td>The roof area (length × projection) is the biggest single factor. Longer canopies are built in bays, so each extra metre adds roof sheets, bars and posts.</td></tr>
+          <tr><td><strong>Projection and system</strong></td><td>Canopies up to 4m deep can use our 16mm system. Deeper canopies, up to 6m, need the heavier 35mm system.</td></tr>
+          <tr><td><strong>Wall-mounted or free-standing</strong></td><td>A canopy fixed to a sound wall needs posts on one side only. A free-standing canopy needs posts and foundations all round.</td></tr>
+          <tr><td><strong>Ground and foundations</strong></td><td>Tarmac, paving, soft play surfaces and buried drains or cables all change how the post foundations are dug and made good.</td></tr>
+          <tr><td><strong>Drainage</strong></td><td>Where the rainwater goes: into an existing drain, a new connection or a soakaway.</td></tr>
+          <tr><td><strong>Access</strong></td><td>Tight urban sites, long carries, parking restrictions and working around the school timetable can all add time.</td></tr>
+          <tr><td><strong>Roof and frame finish</strong></td><td>Clear, opal or bronze roof sheets, and a standard white frame or a RAL colour to match the school.</td></tr>
+          <tr><td><strong>Extras</strong></td><td>Post safety pads, LED lighting and links to existing canopies or walkways.</td></tr>
+          <tr><td><strong>Planning and drawings</strong></td><td>Most canopies need only our drawing. If you need a planning application or a Lawful Development Certificate, allow for council fees.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How to get an accurate price</h2>
+      <ol>
+        <li>Call or email with the school's name and postcode, and roughly what you'd like covered. Photos help.</li>
+        <li>We visit for a free site survey and measure up.</li>
+        <li>You get a drawing and a fixed written quote you can take to governors, your trust or a funder.</li>
+      </ol>
+      <p class="note">Working to a set budget? Tell us the figure. We can suggest the best canopy for it, or phase a larger scheme over two budget years.</p>
+      <p>See also: <a href="/funding-school-canopies/">how schools fund a canopy</a> and <a href="/planning-permission-school-canopies/">planning permission for school canopies</a>.</p>
+    </div>
+  </section>
+  <Faq faqs={faqs} heading="Cost questions" />
+  <ContactBlock heading="Get a fixed quote" />
+</Base>

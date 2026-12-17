@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Steps from '../components/Steps.astro';
+import { faqSchema } from '../lib/schema';
+const path = '/installation-process/';
+const faqs = [
+  { q: 'Can you install a canopy during the school holidays?', a: 'Yes. Schools usually want work done in the holidays or at weekends, and we plan for that wherever we can. Summer slots get booked early, so it helps to get a quote in the spring term.' },
+  { q: 'Do pupils need to stay away from the work area?', a: 'Yes. If any work has to happen in term time, we agree a fenced-off work area and access route with your site manager first, away from pupils.' },
+  { q: 'What do we need to do before the install?', a: 'Check any planning or landowner approvals, share what you know about buried drains and cables, and agree access, parking and a contact on site for the install days.' },
+  { q: 'Who looks after the canopy afterwards?', a: 'We do. The team that installed it is there for questions under the 10-year guarantee, and for servicing and repairs.' },
+];
+---
+<Base
+  title="School Canopy Installation: From Survey to Handover | SBI"
+  description="How SBI installs school canopies: free site survey, drawing and fixed quote, planning checks, holiday installation and aftercare. London and the Home Counties."
+  crumbs={[{ name: 'Installation process', href: path }]}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero title="How a school canopy is installed" lead="From the first call to handover, here's what happens and what we'll need from you, so the canopy is up with as little disruption as possible." />
+  <Steps heading="The four stages" />
+  <section class="section bg-pale">
+    <div class="wrap prose">
+      <h2>1. Free site survey</h2>
+      <p>We visit the school and measure the area. We'll ask how the space is used, where pupils move at busy times, and where the fire routes are. We also look at the ground, the walls the canopy might fix to, and where rainwater can drain.</p>
+      <h2>2. Drawing and fixed quote</h2>
+      <p>You get a drawing of the canopy on your site and a fixed written quote, with the roof, frame colour and any extras listed. It's ready to take to governors, your trust or a funder.</p>
+      <h2>3. Planning and approvals</h2>
+      <p>Many school canopies can go ahead under permitted development, but it depends on the site. Our <a href="/planning-permission-school-canopies/">planning permission guide</a> explains the checks. If you need an application or a Lawful Development Certificate, our drawing is the starting point.</p>
+      <h2>4. Booking the install</h2>
+      <p>Once the order is confirmed we agree an install date, usually in a school holiday or at a weekend. Your quote tells you the lead time, so book early for the summer.</p>
+      <h2>5. Installation</h2>
+      <p>We set out the posts, dig and pour the foundations, then fit the frame, gutters and roof sheets. The work area is fenced off and we agree access and parking with your site manager beforehand. Larger canopies take longer, and we'll tell you how many days to allow.</p>
+      <h2>6. Handover and aftercare</h2>
+      <p>We walk the finished canopy with you and leave the area clean and tidy. Our canopies come with a 10-year guarantee and a 25-year life expectancy, and we're on hand for servicing and repairs.</p>
+    </div>
+  </section>
+  <Faq faqs={faqs} heading="Installation questions" />
+  <ContactBlock />
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { projects, byArea } from '../../data/projects';
+const groups = [
+  { id: 'london', name: 'London', list: byArea('london') },
+  { id: 'surrey', name: 'Croydon and Sutton (Surrey border)', list: byArea('surrey') },
+  { id: 'kent', name: 'Kent', list: byArea('kent') },
+];
+---
+<Base
+  title="School Canopy Projects & Case Studies in London | SBI"
+  description={`See ${projects.length} real school canopy projects by SBI: playground canopies, walkways and awnings at schools in London, Croydon, Sutton and Kent, with photos and specs.`}
+  crumbs={[{ name: 'School canopy projects', href: '/case-studies/' }]}
+>
+  <PageHero title="School canopy projects" lead={`${projects.length} canopies, walkways and awnings we've installed at primary schools, nurseries and academies, with real photos and the specification of each.`}>
+    <p>Browse them by area to see what other schools chose, then read our guide to <a href="/">school canopies</a> for the options, costs and how a project runs.</p>
+  </PageHero>
+  {groups.map((g, i) => (
+    <section class={`section ${i % 2 ? 'bg-pale' : ''}`} id={g.id}>
+      <div class="wrap">
+        <h2>{g.name}</h2>
+        <div class="grid grid-wide">
+          {g.list.map((p) => <ProjectCard p={p} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <ContactBlock />
+</Base>

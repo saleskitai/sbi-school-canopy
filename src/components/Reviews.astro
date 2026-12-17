@@ -1,0 +1,29 @@
+---
+import { reviews, homeReviews } from '../data/reviews';
+import { site } from '../data/site';
+interface Props { picks?: string[]; heading?: string; link?: boolean }
+const { picks = homeReviews, heading = 'What SBI customers say', link = true } = Astro.props;
+const list = picks.map((id) => reviews.find((r) => r.id === id)!);
+---
+<section class="section">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="stack" style="gap:8px;max-width:42em">
+        <div class="stars" role="img" aria-label="5 star Google reviews">
+          {[1, 2, 3, 4, 5].map(() => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.5 5.8 21.2l1.6-7L2 9.5l7.1-.6z" fill="#D29F1A"/></svg>)}
+        </div>
+        <h2>{heading}</h2>
+        <p class="muted small">Over {site.reviewCount.replace('+', '')} Google reviews. Customers often mention professional, friendly installers, clear communication and quick, trouble-free installs. These are general SBI customer reviews, not school projects.</p>
+      </div>
+      {link && <a href="/reviews/" class="more">More reviews</a>}
+    </div>
+    <div class="grid">
+      {list.map((r) => (
+        <figure class="review">
+          <blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
+          <figcaption><strong>{r.name}</strong>, {r.place} · {r.job}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

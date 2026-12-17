@@ -1,0 +1,29 @@
+---
+import AreaPage from '../../components/AreaPage.astro';
+import { byArea } from '../../data/projects';
+---
+<AreaPage
+  name="Kent"
+  path="/areas/kent/"
+  metaTitle="School Canopies in Kent | Dartford, Swanley, Tunbridge Wells | SBI"
+  description="School canopies and covered outdoor areas for Kent schools, with projects in Dartford, Swanley and Tunbridge Wells. Free site survey from Kent-based SBI."
+  title="School canopies in Kent"
+  lead="SBI is a Kent-based company, and we've installed school canopies from Dartford and Swanley to Tunbridge Wells."
+  projects={byArea('kent')}
+  reviewPicks={['jane', 'tom', 'jen']}
+  heroPrefix="school-canopy-dartford-kent-horton-kirby-primary-school"
+>
+  <h2>Canopies for Kent schools</h2>
+  <p>Kent schools often have more room than London ones, which means bigger canopies and more free-standing options. Our Kent projects include a 20m by 5m canopy at Horton Kirby Primary School near Dartford, a free-standing 20m Simplicity 16 canopy at St James' Church of England Primary School in Tunbridge Wells, and canopies in several bespoke sizes at St Mary's Primary School in Swanley.</p>
+
+  <h2>Planning in Kent</h2>
+  <p>Kent has two tiers of council. Where Kent County Council is carrying out work on its own land, such as at some maintained schools, it decides the application itself. Most other applications, including most academies, go to the district or borough council, such as Dartford, Sevenoaks or Tunbridge Wells. Many school canopies don't need an application at all; our <a href="/planning-permission-school-canopies/">planning permission guide</a> explains the Class M checks.</p>
+
+  <h2>What we install in Kent</h2>
+  <ul>
+    <li><a href="/playground-canopies/">Playground canopies</a> and large free-standing canopies</li>
+    <li><a href="/outdoor-classroom-canopies/">Outdoor classroom canopies</a></li>
+    <li><a href="/covered-walkways/">Covered walkways</a> between buildings</li>
+    <li><a href="/school-awnings/">School awnings</a> for shade</li>
+  </ul>
+</AreaPage>

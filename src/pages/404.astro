@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+<Base title="Page not found | SBI School Canopies" description="This page could not be found." noindex>
+  <PageHero title="Page not found" lead="Sorry, that page doesn't exist. Try our school canopies home page or one of the links below.">
+    <div class="btns">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-outline" href="/case-studies/">School projects</a>
+    </div>
+  </PageHero>
+  <ContactBlock />
+</Base>
