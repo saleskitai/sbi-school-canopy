@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import Lightbox from '../../components/Lightbox.astro';
 import Base from '../../layouts/Base.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -12,7 +13,22 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props as { p: Project };
 const photos = photosFor(p.photoPrefix);
-const [hero, ...rest] = photos;
+const [hero, ...unordered] = photos;
+const num = (name: string) => Number(name.match(/-(\d+)\.webp$/)![1]);
+const rest = p.galleryOrder
+  ? [...unordered].sort((a, b) => {
+      const ia = p.galleryOrder!.indexOf(num(a.name)), ib = p.galleryOrder!.indexOf(num(b.name));
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    })
+  : unordered;
+// Full-size versions for the lightbox, only fetched when a photo is clicked.
+const full = async (ph: typeof hero) => (await getImage({ src: ph.src, width: Math.min(1200, ph.src.width), format: 'webp' })).src;
+const heroFull = await full(hero);
+// Visible caption: what the photo shows, then the school and town. Alt adds the product.
+const where = p.school.includes(p.town) ? p.school : `${p.school}, ${p.town}`;
+const capOf = (ph: typeof hero) => (ph.caption ? `${ph.caption}. ${where}.` : `${where}.`);
+const altOf = (ph: typeof hero) => (ph.caption ? `${ph.alt}: ${ph.caption[0].toLowerCase()}${ph.caption.slice(1)}` : ph.alt);
+const restFull = await Promise.all(rest.map(full));
 const area = areaInfo[p.area];
 const related = projects.filter((x) => x.slug !== p.slug && (x.area === p.area || x.uses[0] === p.uses[0])).slice(0, 3);
 const useLinks: Record<string, [string, string]> = {
@@ -40,7 +56,9 @@ const metaDesc = longDesc.length <= 160 ? longDesc : p.summary;
       <p class="lead">{p.summary}</p>
     </div>
     <div class="hero-media">
-      <Image src={hero.src} alt={hero.alt} widths={[640, 960, 1200]} sizes="(max-width: 920px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+      <a href={heroFull} data-lb="project" data-caption={capOf(hero)} class="lb-hero">
+        <Image src={hero.src} alt={altOf(hero)} widths={[640, 960, 1200]} sizes="(max-width: 920px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+      </a>
     </div>
   </section>
   <section class="section">
@@ -68,8 +86,16 @@ const metaDesc = longDesc.length <= 160 ? longDesc : p.summary;
     <section class="section bg-pale">
       <div class="wrap">
         <h2>More photos</h2>
+        <p class="small muted" style="margin-top:-8px">Tap a photo to enlarge it.</p>
         <div class="gallery">
-          {rest.map((ph, i) => <Image src={ph.src} alt={`${ph.alt}, photo ${i + 2}`} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 300px" />)}
+          {rest.map((ph, i) => (
+            <figure>
+              <a href={restFull[i]} data-lb="project" data-caption={capOf(ph)}>
+                <Image src={ph.src} alt={altOf(ph)} widths={[400, 640]} sizes="(max-width: 700px) 92vw, 300px" />
+              </a>
+              <figcaption>{capOf(ph)}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -81,4 +107,5 @@ const metaDesc = longDesc.length <= 160 ? longDesc : p.summary;
     </div>
   </section>
   <ContactBlock heading="Want something similar for your school?" />
+  <Lightbox />
 </Base>

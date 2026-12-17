@@ -20,6 +20,8 @@ export interface Project {
   body: string[];
   specs: [string, string][];
   photoPrefix: string;
+  /** Gallery order by photo number (the hero, -1, always leads). Weak detail shots go last. */
+  galleryOrder?: number[];
   source: string;
 }
 
@@ -64,6 +66,7 @@ export const projects: Project[] = [
       ['Foundations', 'Reinforced post bases on deep concrete footings'],
     ],
     photoPrefix: 'school-canopy-streatham-london',
+    galleryOrder: [4, 3, 2],
     source: 'https://sbiproducts.co.uk/p/premium-school-canopy-installation-in-streatham-london/',
   },
   {
@@ -309,6 +312,7 @@ export const projects: Project[] = [
       ['Frame', 'Aluminium, powder coated white'],
     ],
     photoPrefix: 'school-canopy-swanley-kent-st-marys-primary-school',
+    galleryOrder: [4, 5, 6, 2, 3],
     source: 'https://sbiproducts.co.uk/p/school-canopy-in-swanley-kent/',
   },
   {

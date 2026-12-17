@@ -199,3 +199,29 @@ span.pill { color: var(--muted); font-weight: 400; }
 .site-footer .col img { height: 48px; width: auto; }
 .site-footer .col img { align-self: flex-start; }
 .section > .wrap.crumbs-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+
+/* Photo lightbox (case studies) */
+.hero-media .lb-hero { position: absolute; inset: 0; display: block; cursor: zoom-in; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+.gallery a { display: block; border-radius: 6px; cursor: zoom-in; }
+.gallery a:focus-visible, .lb-hero:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.gallery a:hover img { opacity: .9; }
+dialog.lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 20, 17, .97); color: #fff; }
+dialog.lb::backdrop { background: rgba(15, 20, 17, .6); }
+.lb figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 56px 64px 16px; box-sizing: border-box; }
+.lb img { max-width: 100%; max-height: calc(100% - 48px); object-fit: contain; border-radius: 4px; }
+.lb figcaption { font-size: 15px; text-align: center; max-width: 70ch; }
+.lb-count { font-weight: 700; margin-right: 6px; }
+.lb-btn { position: absolute; background: rgba(255, 255, 255, .12); color: #fff; border: 0; border-radius: 50%; width: 48px; height: 48px; font-size: 32px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lb-btn:hover, .lb-btn:focus-visible { background: rgba(255, 255, 255, .25); }
+.lb-btn:focus-visible { outline: 2px solid var(--sun); }
+.lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.lb-close { right: 10px; top: 10px; }
+.lb.single .lb-prev, .lb.single .lb-next { display: none; }
+@media (max-width: 700px) {
+  .lb figure { padding: 60px 8px 16px; }
+  .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
+  .lb img { max-height: calc(100% - 110px); }
+}
