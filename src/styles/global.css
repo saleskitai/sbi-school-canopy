@@ -124,13 +124,14 @@ span.pill { color: var(--muted); font-weight: 400; }
 /* Contact block */
 .contact { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center; }
 .contact > div:first-child { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; }
-.contact-cards { flex: 1 1 460px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.contact-cards { flex: 1 1 460px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .contact-card { border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
 .contact-card.call { background: var(--green); color: #fff; }
 .contact-card.call:hover { background: var(--green-dark); color: #fff; }
 .contact-card.mail { background: var(--pale); color: var(--ink); border: 1px solid var(--sage-line); }
 .contact-card .big { font-size: 26px; font-weight: 700; }
-.contact-card .addr { font-size: 16px; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
+.contact-card .addr { font-size: clamp(14px, 1.4vw, 17px); font-weight: 700; color: var(--green); }
+.nowrap { white-space: nowrap; }
 .contact-card .sub { font-size: 14px; }
 
 /* Specs, gallery, FAQ */

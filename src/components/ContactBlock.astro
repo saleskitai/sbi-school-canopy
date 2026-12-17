@@ -21,7 +21,7 @@ const {
       </a>
       <a class="contact-card mail" href={`mailto:${site.email}?subject=School%20canopy%20enquiry`}>
         <span>Email</span>
-        <span class="addr">{site.email}</span>
+        <span class="addr">{site.email.split("@")[0]}@<wbr /><span class="nowrap">{site.email.split("@")[1]}</span></span>
         <span class="sub">Photos of the area help us quote faster</span>
       </a>
     </div>
